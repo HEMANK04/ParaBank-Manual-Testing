@@ -31,9 +31,13 @@ This test plan covers manual functional testing of the main customer-facing bank
 | Transfer Funds | Valid transfer, empty/invalid amount, boundary values, insufficient balance, same account |
 | Bill Pay | Valid payment, mandatory fields, account number verification, amount validation, balance deduction |
 
+**API testing (Postman):** REST endpoints for login, accounts, transfer and bill pay.
+
+**Database testing (SQL):** data saved by registration, transfer and bill pay. Done on a local ParaBank, because the public site gives no database access.
+
 ### 3.2 Out of Scope
 - Performance, load and security (penetration) testing
-- API / Web Service testing (ParaBank SOAP/REST services)
+- SOAP services (REST API is in scope for the 5 modules)
 - Admin Page, Request Loan, Find Transactions, Update Contact Info
 - Mobile apps and cross-browser compatibility beyond the main browser
 - Automation testing
@@ -52,7 +56,7 @@ This test plan covers manual functional testing of the main customer-facing bank
 | Application | ParaBank (public demo) |
 | Browser | Google Chrome (latest) |
 | OS | Windows 10/11 |
-| Tools | MS Excel (test cases, RTM, bug log), Snipping Tool (screenshots), GitHub (documentation) |
+| Tools | MS Excel (test cases, RTM, bug log), Postman (API), DBeaver with HyperSQL (database), Snipping Tool (screenshots), GitHub (documentation) |
 | Test data | Dummy data only – no real personal details |
 
 ## 6. Entry Criteria

@@ -11,19 +11,21 @@
 ## 1. Summary
 Manual functional testing was done on 5 modules of ParaBank: Registration, Login/Logout, Accounts Overview, Transfer Funds and Bill Pay.
 48 test cases were designed using Positive/Negative testing, Equivalence Partitioning and Boundary Value Analysis.
-47 test cases were executed. 36 passed and 11 failed, and 11 defects were logged.
+All 48 test cases were executed. 35 passed and 13 failed, and 13 defects were logged.
+
+TC_035, TC_046 and TC_048 were run again on 31-Dec-2026: TC_035 changed from Pass to Fail, TC_046 (pending earlier) failed, and TC_048 failed again.
 
 ## 2. Execution Metrics
 | Metric | Count |
 |---|---|
 | Total test cases | 48 |
-| Executed | 47 |
-| Passed | 36 |
-| Failed | 11 |
+| Executed | 48 |
+| Passed | 35 |
+| Failed | 13 |
 | Blocked | 0 |
-| Not executed | 1 (TC_046) |
-| Execution % | 97.9 % |
-| Pass % (of executed) | 76.6 % |
+| Not executed | 0 |
+| Execution % | 100 % |
+| Pass % (of executed) | 72.9 % |
 
 ## 3. Module-wise Results
 | Module | Total | Pass | Fail | Not Executed |
@@ -31,31 +33,36 @@ Manual functional testing was done on 5 modules of ParaBank: Registration, Login
 | Registration | 12 | 8 | 4 | 0 |
 | Login / Logout | 9 | 9 | 0 | 0 |
 | Accounts Overview | 6 | 6 | 0 | 0 |
-| Transfer Funds | 10 | 7 | 3 | 0 |
-| Bill Pay | 11 | 6 | 4 | 1 |
-| **Total** | **48** | **36** | **11** | **1** |
+| Transfer Funds | 10 | 6 | 4 | 0 |
+| Bill Pay | 11 | 6 | 5 | 0 |
+| **Total** | **48** | **35** | **13** | **0** |
 
 ## 4. Defect Summary
 | Severity | Count |
 |---|---|
-| Critical | 2 |
-| High | 2 |
+| Critical | 3 |
+| High | 3 |
 | Medium | 5 |
 | Low | 2 |
-| **Total** | **11** |
+| **Total** | **13** |
 
 ### Critical & High Defects
 | Bug ID | Title | Severity |
 |---|---|---|
 | [BUG-006](../bug-reports/BUG-006.md) | Transfer Funds accepts negative amount | Critical |
 | [BUG-009](../bug-reports/BUG-009.md) | Bill Pay accepts negative amount | Critical |
+| [BUG-012](../bug-reports/BUG-012.md) | Transfer Funds accepts amount greater than available balance | Critical |
 | [BUG-004](../bug-reports/BUG-004.md) | Registration accepts only spaces in mandatory fields | High |
 | [BUG-011](../bug-reports/BUG-011.md) | Bill payment transaction not shown in Account Activity | High |
+| [BUG-013](../bug-reports/BUG-013.md) | Bill Pay accepts amount greater than available balance | High |
 
 The full list is in [bug-reports/README.md](../bug-reports/README.md).
 
 ## 5. Observations
 - **Amount validation is missing:** Transfer Funds and Bill Pay accept 0 and negative amounts. Transfer also allows the same From and To account.
+- **Balance check is missing:** Transfer Funds and Bill Pay accept more than the available balance.
+- **Bill Pay from the UI does not debit the account:** the success message is shown, but balance and activity do not change. The API debits correctly.
+- **API checks:** 14 of 15 executed; 9 passed and 5 failed. The failures match BUG-005, 006, 007, 009 and 012. See [04_API_DB_Test_Cases.md](04_API_DB_Test_Cases.md).
 - **Input format validation is missing:** Zip Code, Phone # and First Name accept invalid characters, and spaces are accepted in mandatory fields.
 - **Login / Logout and Accounts Overview** passed all executed test cases.
 - **Error handling:** in TC_021 (Back after logout) and TC_037 (amount with 3 decimals), the request is blocked, but a generic "An internal error has occurred and has been logged." page is shown instead of a clear message. This is noted as an improvement area.
@@ -63,10 +70,10 @@ The full list is in [bug-reports/README.md](../bug-reports/README.md).
 ## 6. Exit Criteria Status
 | Criteria | Met? |
 |---|---|
-| 100% test cases executed | No – 1 pending (TC_046) |
-| All High priority cases executed | No – TC_046 (High) pending |
-| No open Critical defects | No – 2 Critical defects open |
+| 100% test cases executed | Yes |
+| All High priority cases executed | Yes |
+| No open Critical defects | No – 3 Critical defects open |
 
 ## 7. Conclusion & Recommendation
-Core flows (registration, login/logout, accounts overview, valid transfer and bill payment) work. The application is **not ready for release** because of 2 Critical defects that let users transfer or pay negative amounts.
-Recommendation: fix the negative and zero amount defects first, add input validation, then execute the pending test case (TC_046) and re-test all failed cases in Cycle 2.
+Registration, login/logout, accounts overview and valid transfers work. Bill payment shows success but does not debit the account. The application is **not ready for release** because of 3 Critical defects that let users transfer or pay negative amounts and transfer more than their balance.
+Recommendation: fix the negative and zero amount defects first, add input validation, add a balance check, fix the bill payment debit, and re-test all failed cases in Cycle 2.

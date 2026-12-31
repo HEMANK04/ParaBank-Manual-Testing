@@ -12,6 +12,18 @@ The RTM maps every requirement to the test cases that cover it. Live pass/fail c
 
 **Total requirements:** 5 &nbsp;|&nbsp; **Total test cases:** 48 &nbsp;|&nbsp; **Requirement coverage:** 100%
 
+## API and Database Coverage
+
+| Req ID | API checks | Database checks |
+|---|---|---|
+| REQ-01 | - | DB_01, DB_02, DB_03 |
+| REQ-02 | API_01, API_02 | - |
+| REQ-03 | API_03, API_04, API_05, API_07, API_15 | DB_04, DB_05 |
+| REQ-04 | API_06, API_10, API_11, API_12, API_14 | DB_06, DB_08, DB_09 |
+| REQ-05 | API_08, API_09, API_13 | DB_07, DB_08, DB_09 |
+
+Details and results: [04_API_DB_Test_Cases.md](04_API_DB_Test_Cases.md)
+
 ## Test Case List
 
 | TC ID | Req ID | Module | Test Case Title | Technique | Priority |
