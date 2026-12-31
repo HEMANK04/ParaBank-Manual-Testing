@@ -62,7 +62,7 @@ The full list is in [bug-reports/README.md](../bug-reports/README.md).
 - **Amount validation is missing:** Transfer Funds and Bill Pay accept 0 and negative amounts. Transfer also allows the same From and To account.
 - **Balance check is missing:** Transfer Funds and Bill Pay accept more than the available balance.
 - **Bill Pay from the UI does not debit the account:** the success message is shown, but balance and activity do not change. The API debits correctly.
-- **API checks:** 14 of 15 executed; 9 passed and 5 failed. The failures match BUG-005, 006, 007, 009 and 012. See [04_API_DB_Test_Cases.md](04_API_DB_Test_Cases.md).
+- **API checks:** 15 of 15 executed; 10 passed and 5 failed. The failures match BUG-005, 006, 007, 009 and 012. See [04_API_DB_Test_Cases.md](04_API_DB_Test_Cases.md).
 - **Input format validation is missing:** Zip Code, Phone # and First Name accept invalid characters, and spaces are accepted in mandatory fields.
 - **Login / Logout and Accounts Overview** passed all executed test cases.
 - **Error handling:** in TC_021 (Back after logout) and TC_037 (amount with 3 decimals), the request is blocked, but a generic "An internal error has occurred and has been logged." page is shown instead of a clear message. This is noted as an improvement area.

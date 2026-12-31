@@ -5,13 +5,13 @@ These checks repeat the main UI test cases at API and database level. They are c
 ## API checks (Postman)
 Collection: `api-testing/ParaBank_API.postman_collection.json`
 
-The results below are from the Postman collection run on 31-Dec-2026 against the public ParaBank site: 14 requests, 16 tests, 11 passed, 5 failed. API_01 was not part of this run and is pending.
+The results below are from the Postman collection run on 31-Dec-2026 against the public ParaBank site: 14 requests, 16 tests, 11 passed, 5 failed. API_01 was run separately in Postman on the same day and passed. Total: 15 of 15 executed, 10 Pass, 5 Fail.
 
-Evidence: [run 1](../screenshots/API_run_1.png), [run 2](../screenshots/API_run_2.png), [run 3](../screenshots/API_run_3.png)
+Evidence: [API_01](../screenshots/API_01.png), [run 1](../screenshots/API_run_1.png), [run 2](../screenshots/API_run_2.png), [run 3](../screenshots/API_run_3.png)
 
 | ID | Check | Related UI case / bug | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
-| API_01 | Login - valid | TC_013 | 200, customer returned |  | Not Executed |
+| API_01 | Login - valid | TC_013 | 200, customer returned | 200, customer 12767 returned | Pass |
 | API_02 | Login - wrong password | TC_014 | 4xx error | 400, "Invalid username and/or password" | Pass |
 | API_03 | Get accounts | TC_022 | 200, account list | 200, account 14121 returned | Pass |
 | API_04 | Open savings account | TC_024 | 200, new account id | 200, account 15120 created | Pass |
