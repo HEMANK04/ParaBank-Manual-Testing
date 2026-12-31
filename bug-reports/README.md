@@ -13,5 +13,7 @@
 | [BUG-009](BUG-009.md) | TC_045 | Bill Pay | Bill Pay accepts negative amount | Critical | High | New |
 | [BUG-010](BUG-010.md) | TC_047 | Bill Pay | Bill Pay accepts alphabets in Zip Code field | Low | Low | New |
 | [BUG-011](BUG-011.md) | TC_048 | Bill Pay | Bill payment transaction not shown in Account Activity | High | High | New |
+| [BUG-012](BUG-012.md) | TC_035 | Transfer Funds | Transfer Funds accepts amount greater than available balance | Critical | High | New |
+| [BUG-013](BUG-013.md) | TC_046 | Bill Pay | Bill Pay accepts amount greater than available balance | High | High | New |
 
 Blank format: [Bug_Report_Template.md](Bug_Report_Template.md)
