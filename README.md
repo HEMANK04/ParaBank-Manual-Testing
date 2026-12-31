@@ -15,7 +15,7 @@ This project covers the full manual testing life cycle (STLC): test planning, te
 | Modules | Registration, Login/Logout, Accounts Overview, Transfer Funds, Bill Pay |
 | Test Cases | 48 (15 Positive, 27 Negative, 6 Boundary Value) |
 | Techniques | Equivalence Partitioning, Boundary Value Analysis, Positive & Negative testing |
-| API / DB checks | 15 API checks (Postman), 9 database checks (SQL) – 14 API checks run in Postman (9 Pass, 5 Fail), database checks pending |
+| API / DB checks | 15 API checks (Postman), 9 database checks (SQL) – 15 API checks run in Postman (10 Pass, 5 Fail), database checks pending |
 | Tools | MS Excel, Google Chrome, Postman, GitHub |
 
 ## 📂 Project Structure
