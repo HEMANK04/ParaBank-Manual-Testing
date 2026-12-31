@@ -3,7 +3,7 @@
 Manual functional testing of **[ParaBank](https://parabank.parasoft.com/parabank/index.htm)**, a demo online banking web application by Parasoft.
 This project covers the full manual testing life cycle (STLC): test planning, test case design, execution, defect reporting, traceability and test summary reporting.
 
-![Type](https://img.shields.io/badge/Testing-Manual-blue) ![Cases](https://img.shields.io/badge/Test%20Cases-48-green) ![Bugs](https://img.shields.io/badge/Bugs%20Found-11-red) ![Modules](https://img.shields.io/badge/Modules-5-orange) ![Coverage](https://img.shields.io/badge/Requirement%20Coverage-100%25-brightgreen)
+![Type](https://img.shields.io/badge/Testing-Manual-blue) ![Cases](https://img.shields.io/badge/Test%20Cases-48-green) ![Bugs](https://img.shields.io/badge/Bugs%20Found-13-red) ![Modules](https://img.shields.io/badge/Modules-5-orange) ![Coverage](https://img.shields.io/badge/Requirement%20Coverage-100%25-brightgreen)
 
 ---
 
@@ -15,7 +15,8 @@ This project covers the full manual testing life cycle (STLC): test planning, te
 | Modules | Registration, Login/Logout, Accounts Overview, Transfer Funds, Bill Pay |
 | Test Cases | 48 (15 Positive, 27 Negative, 6 Boundary Value) |
 | Techniques | Equivalence Partitioning, Boundary Value Analysis, Positive & Negative testing |
-| Tools | MS Excel, Google Chrome, GitHub |
+| API / DB checks | 15 API checks (Postman), 9 database checks (SQL) – 14 API checks run in Postman (9 Pass, 5 Fail), database checks pending |
+| Tools | MS Excel, Google Chrome, Postman, GitHub |
 
 ## 📂 Project Structure
 ```
@@ -24,14 +25,17 @@ ParaBank-Manual-Testing/
 ├── docs/
 │   ├── 01_Test_Plan.md              # Scope, approach, entry/exit criteria, risks
 │   ├── 02_RTM.md                    # Requirement Traceability Matrix
-│   └── 03_Test_Summary_Report.md    # Final execution report
+│   ├── 03_Test_Summary_Report.md    # Final execution report
+│   └── 04_API_DB_Test_Cases.md      # API and database checks with results
 ├── test-cases/
 │   ├── ParaBank_Test_Cases.xlsx     # Test Cases, RTM, Bug Log, Summary (auto-calculated)
 │   └── ParaBank_Test_Cases.csv      # Same test cases, viewable directly on GitHub
 ├── bug-reports/
-│   ├── README.md                    # List of all 11 bugs
-│   ├── BUG-001.md ... BUG-011.md    # Detailed bug reports
+│   ├── README.md                    # List of all 13 bugs
+│   ├── BUG-001.md ... BUG-013.md    # Detailed bug reports
 │   └── Bug_Report_Template.md       # Standard defect report format
+├── api-testing/                     # Postman collection
+├── sql-testing/                     # SQL queries for database checks
 └── screenshots/                     # Evidence for failed cases and bugs
 ```
 
@@ -64,9 +68,9 @@ ParaBank-Manual-Testing/
 ## 📈 Test Execution Results
 | Executed | Passed | Failed | Defects Logged | Critical |
 |---|---|---|---|---|
-| 47 / 48 | 36 | 11 | 11 | 2 |
+| 48 / 48 | 35 | 13 | 13 | 3 |
 
-**Key findings:** Transfer Funds and Bill Pay accept negative and zero amounts, a bill payment does not appear in account activity, and registration fields have no input format validation.
+**Key findings:** Transfer Funds and Bill Pay accept negative and zero amounts, both accept more than the available balance, a UI bill payment is not debited or listed in account activity, and registration fields have no input format validation.
 
 Full details: [Test Summary Report](docs/03_Test_Summary_Report.md) · [Bug Reports](bug-reports/README.md)
 
