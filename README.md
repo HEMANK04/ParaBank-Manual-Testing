@@ -15,8 +15,8 @@ This project covers the full manual testing life cycle (STLC): test planning, te
 | Modules | Registration, Login/Logout, Accounts Overview, Transfer Funds, Bill Pay |
 | Test Cases | 48 (15 Positive, 27 Negative, 6 Boundary Value) |
 | Techniques | Equivalence Partitioning, Boundary Value Analysis, Positive & Negative testing |
-| API / DB checks | 15 API checks (Postman), 9 database checks (SQL) – 15 API checks run in Postman (10 Pass, 5 Fail), database checks pending |
-| Tools | MS Excel, Google Chrome, Postman, GitHub |
+| API / DB checks | 15 API checks in Postman (10 Pass, 5 Fail), 9 database checks in SQL (7 Pass, 2 Fail) |
+| Tools | MS Excel, Google Chrome, Postman, SQL (HyperSQL), Docker, GitHub |
 
 ## 📂 Project Structure
 ```
@@ -35,7 +35,7 @@ ParaBank-Manual-Testing/
 │   ├── BUG-001.md ... BUG-013.md    # Detailed bug reports
 │   └── Bug_Report_Template.md       # Standard defect report format
 ├── api-testing/                     # Postman collection
-├── sql-testing/                     # SQL queries for database checks
+├── sql-testing/                     # SQL queries and results for database checks
 └── screenshots/                     # Evidence for failed cases and bugs
 ```
 
@@ -75,8 +75,8 @@ ParaBank-Manual-Testing/
 Full details: [Test Summary Report](docs/03_Test_Summary_Report.md) · [Bug Reports](bug-reports/README.md)
 
 ## 🛠️ Skills Demonstrated
-STLC · Test Planning · Test Case Design · EP & BVA · Functional & UI Testing · Negative Testing · Defect Reporting · RTM · Test Reporting
+STLC · Test Planning · Test Case Design · EP & BVA · Functional & UI Testing · Negative Testing · API Testing (Postman) · Database Testing (SQL) · Defect Reporting · RTM · Test Reporting
 
 ## 👤 Author
 **Hemank** – QA / Software Tester
-[LinkedIn](#) · [GitHub](#)
+[LinkedIn](#) · [GitHub](https://github.com/HEMANK04)
