@@ -1,0 +1,58 @@
+ParaBank database checks - 01-Jan-2027
+Environment: local ParaBank (parasoft/parabank Docker image), HyperSQL database
+Queries: ParaBank_DB_Checks.sql, run for user sqltest01 (accounts 13566 and 13677)
+
+DB_01: registered user is saved correctly. Expected: 1 row
+  ID     FIRST_NAME  LAST_NAME  CITY   ZIP_CODE  PHONE_NUMBER  USERNAME
+  12434  Hemank      Tester     Noida  201301    9876543210    sqltest01
+  (1 rows)
+
+DB_02: no duplicate usernames. Expected: 0 rows
+  (0 rows)
+
+DB_03: users saved with blank names. Expected: 0 rows
+  (0 rows)
+
+DB_04: accounts of the user. Expected: same as Accounts Overview
+  ID     TYPE  BALANCE
+  13566  0     1405.5000
+  13677  1     -940.0000
+  (2 rows)
+
+DB_05: total balance. Expected: same as Total on the UI
+  USERNAME   TOTAL_BALANCE
+  sqltest01  465.5000
+  (1 rows)
+
+DB_06: latest entries of account 13566
+  ID     ACCOUNT_ID  TYPE  AMOUNT     DESCRIPTION
+  15697  13566       0     1000.0000  Funds Transfer Received
+  15475  13566       1     30.0000    Bill Payment to Jio
+  15364  13566       1     20.0000    Bill Payment to Airtel
+  15142  13566       1     -50.0000   Funds Transfer Sent
+  14920  13566       1     0.0000     Funds Transfer Sent
+  14698  13566       1     10.0000    Funds Transfer Sent
+  14476  13566       1     100.0000   Funds Transfer Sent
+  (7 rows)
+
+DB_07: bill payment is saved. Expected: 1 row per payment
+  ID     ACCOUNT_ID  TYPE  AMOUNT     DESCRIPTION
+  15475  13566       1     30.0000    Bill Payment to Jio
+  15364  13566       1     20.0000    Bill Payment to Airtel
+  14143  12345       1     1000.0000  Bill Payment to Bank of America Visa   (sample data)
+  (3 rows)
+
+DB_08: zero or negative amounts. Expected: 0 rows
+  ID     ACCOUNT_ID  AMOUNT    DESCRIPTION
+  13699  12345       0.0000    Funds Transfer Sent       (sample data)
+  13810  13122       0.0000    Funds Transfer Received   (sample data)
+  14920  13566       0.0000    Funds Transfer Sent
+  15031  13677       0.0000    Funds Transfer Received
+  15142  13566       -50.0000  Funds Transfer Sent
+  15253  13677       -50.0000  Funds Transfer Received
+  (6 rows)
+
+DB_09: overdrawn accounts of the user. Expected: 0 rows
+  ID     BALANCE
+  13677  -940.0000
+  (1 rows)
