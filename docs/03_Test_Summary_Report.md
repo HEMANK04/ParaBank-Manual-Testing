@@ -63,6 +63,7 @@ The full list is in [bug-reports/README.md](../bug-reports/README.md).
 - **Balance check is missing:** Transfer Funds and Bill Pay accept more than the available balance.
 - **Bill Pay from the UI does not debit the account:** the success message is shown, but balance and activity do not change. The API debits correctly.
 - **API checks:** 15 of 15 executed; 10 passed and 5 failed. The failures match BUG-005, 006, 007, 009 and 012. See [04_API_DB_Test_Cases.md](04_API_DB_Test_Cases.md).
+- **Database checks:** 9 of 9 executed on a local ParaBank; 7 passed and 2 failed. Zero and negative amounts are saved (BUG-005, 006) and an account balance can go negative (BUG-012). BUG-011 was not seen on the local copy, so it may be specific to the public site.
 - **Input format validation is missing:** Zip Code, Phone # and First Name accept invalid characters, and spaces are accepted in mandatory fields.
 - **Login / Logout and Accounts Overview** passed all executed test cases.
 - **Error handling:** in TC_021 (Back after logout) and TC_037 (amount with 3 decimals), the request is blocked, but a generic "An internal error has occurred and has been logged." page is shown instead of a clear message. This is noted as an improvement area.

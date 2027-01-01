@@ -56,7 +56,7 @@ This test plan covers manual functional testing of the main customer-facing bank
 | Application | ParaBank (public demo) |
 | Browser | Google Chrome (latest) |
 | OS | Windows 10/11 |
-| Tools | MS Excel (test cases, RTM, bug log), Postman (API), DBeaver with HyperSQL (database), Snipping Tool (screenshots), GitHub (documentation) |
+| Tools | MS Excel (test cases, RTM, bug log), Postman (API), Docker and SQL on HyperSQL (database), Snipping Tool (screenshots), GitHub (documentation) |
 | Test data | Dummy data only – no real personal details |
 
 ## 6. Entry Criteria

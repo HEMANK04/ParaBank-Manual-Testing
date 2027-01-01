@@ -28,16 +28,20 @@ Evidence: [API_01](../screenshots/API_01.png), [run 1](../screenshots/API_run_1.
 | API_15 | Get account - invalid id | - | 4xx error | 400, "Could not find account #99999999" | Pass |
 
 ## Database checks (SQL)
-Queries: `sql-testing/ParaBank_DB_Checks.sql`. Environment: local ParaBank, HyperSQL database.
+Queries: `sql-testing/ParaBank_DB_Checks.sql`. Environment: local ParaBank in Docker, HyperSQL database.
+
+Run on 01-Jan-2027 for user sqltest01: 9 of 9 executed, 7 Pass, 2 Fail. Full output: [SQL_Results.txt](../sql-testing/SQL_Results.txt)
+
+Note: BUG-011 was not seen on the local copy. A bill payment from the UI was debited and saved there.
 
 | ID | Check | Related UI case / bug | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
-| DB_01 | Registered user is saved | TC_001 | 1 row |  | Not Executed |
-| DB_02 | Duplicate usernames | TC_007 | 0 rows |  | Not Executed |
-| DB_03 | Users with blank names | TC_011 / BUG-004 | 0 rows |  | Not Executed |
-| DB_04 | Accounts of the user | TC_022 | Same as Accounts Overview |  | Not Executed |
-| DB_05 | Total balance | TC_023 | Same as Total on the UI |  | Not Executed |
-| DB_06 | Transfer entries | TC_028 | Sent and Received entries |  | Not Executed |
-| DB_07 | Bill payment is saved | TC_048 / BUG-011 | 1 row per payment |  | Not Executed |
-| DB_08 | Zero or negative amounts | BUG-005, 006, 008, 009 | 0 rows |  | Not Executed |
-| DB_09 | Overdrawn accounts | TC_035, TC_046 | 0 rows |  | Not Executed |
+| DB_01 | Registered user is saved | TC_001 | 1 row | 1 row, details correct | Pass |
+| DB_02 | Duplicate usernames | TC_007 | 0 rows | 0 rows | Pass |
+| DB_03 | Users with blank names | TC_011 / BUG-004 | 0 rows | 0 rows (no blank-name user was registered on this copy, so BUG-004 was not re-tested here) | Pass |
+| DB_04 | Accounts of the user | TC_022 | Same as Accounts Overview | 13566: 1405.50, 13677: -940.00; same as UI | Pass |
+| DB_05 | Total balance | TC_023 | Same as Total on the UI | 465.50; same as UI | Pass |
+| DB_06 | Transfer entries | TC_028 | Sent and Received entries | Transfer of 10 is saved as Sent on 13566; 1000 as Received | Pass |
+| DB_07 | Bill payment is saved | TC_048 / BUG-011 | 1 row per payment | Payments of 20 (API) and 30 (UI) are both saved | Pass |
+| DB_08 | Zero or negative amounts | BUG-005, 006, 008, 009 | 0 rows | 6 rows: 4 from the 0 and -50 transfers, 2 from sample data | Fail |
+| DB_09 | Overdrawn accounts | TC_035, TC_046 | 0 rows | 1 row: 13677 has -940.00 after a transfer of 1000 from a balance of 60 | Fail |
